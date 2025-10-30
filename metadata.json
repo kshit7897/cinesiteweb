@@ -1,0 +1,5 @@
+{
+  "name": "CineSeat - Movie Ticket Booking",
+  "description": "A modern, fully functional Movie Ticket Booking website called CineSeat. It allows users to browse movies, select a cinema, pick show timings, choose seats, and book tickets.",
+  "requestFramePermissions": []
+}
