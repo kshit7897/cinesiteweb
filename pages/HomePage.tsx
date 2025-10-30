@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import MovieCard from '../components/MovieCard';
 import Hero from '../components/Hero';
 import type { Movie } from '../types';
+import { moviesData } from '../data/movies';
 
 enum MovieCategory {
   NowShowing = 'nowShowing',
@@ -15,21 +16,8 @@ const HomePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchMovies = async () => {
-      try {
-        const response = await fetch('./data/movies.json');
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        const data = await response.json();
-        setMovies(data);
-      } catch (error) {
-        console.error("Failed to fetch movies:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchMovies();
+    setMovies(moviesData);
+    setLoading(false);
   }, []);
 
   const filteredMovies = useMemo(() => {

@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Seat from '../components/Seat';
 import { SEAT_PRICE } from '../constants';
 import type { Movie, Theatre } from '../types';
+import { moviesData } from '../data/movies';
+import { theatresData } from '../data/theatres';
 
 const SeatSelectionPage: React.FC = () => {
   const { movieId, theatreId, time } = useParams<{ movieId: string; theatreId: string; time: string }>();
@@ -14,31 +16,12 @@ const SeatSelectionPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-        if (!movieId || !theatreId) {
-            setLoading(false);
-            return;
-        }
-        setLoading(true);
-        try {
-            const [moviesResponse, theatresResponse] = await Promise.all([
-                fetch('./data/movies.json'),
-                fetch('./data/theatres.json')
-            ]);
-            const moviesData: Movie[] = await moviesResponse.json();
-            const theatresData: Theatre[] = await theatresResponse.json();
-            
-            setMovie(moviesData.find(m => m.id === parseInt(movieId)) || null);
-            setTheatre(theatresData.find(t => t.id === parseInt(theatreId)) || null);
-        } catch (error) {
-            console.error("Failed to fetch data:", error);
-            setMovie(null);
-            setTheatre(null);
-        } finally {
-            setLoading(false);
-        }
-    };
-    fetchData();
+    setLoading(true);
+    if (movieId && theatreId) {
+        setMovie(moviesData.find(m => m.id === parseInt(movieId)) || null);
+        setTheatre(theatresData.find(t => t.id === parseInt(theatreId)) || null);
+    }
+    setLoading(false);
   }, [movieId, theatreId]);
   
   const bookedSeats = useMemo(() => {

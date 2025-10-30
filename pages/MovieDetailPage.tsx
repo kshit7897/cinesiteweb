@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import type { Movie, Theatre } from '../types';
+import { moviesData } from '../data/movies';
+import { theatresData } from '../data/theatres';
 
 const MovieDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -9,30 +11,13 @@ const MovieDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const [moviesResponse, theatresResponse] = await Promise.all([
-          fetch('./data/movies.json'),
-          fetch('./data/theatres.json')
-        ]);
-        const moviesData: Movie[] = await moviesResponse.json();
-        const theatresData: Theatre[] = await theatresResponse.json();
-        
-        const currentMovie = moviesData.find(m => m.id === parseInt(id || ''));
+    setLoading(true);
+    if (id) {
+        const currentMovie = moviesData.find(m => m.id === parseInt(id));
         setMovie(currentMovie || null);
         setTheatres(theatresData);
-      } catch (error) {
-        console.error("Failed to fetch data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    if (id) {
-        fetchData();
-    } else {
-        setLoading(false);
     }
+    setLoading(false);
   }, [id]);
 
   if (loading) {

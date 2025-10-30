@@ -3,6 +3,8 @@ import { useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { generateBookingId } from '../utils';
 import type { Booking, Movie, Theatre } from '../types';
 import ConfirmationModal from '../components/ConfirmationModal';
+import { moviesData } from '../data/movies';
+import { theatresData } from '../data/theatres';
 
 const PaymentPage: React.FC = () => {
   const location = useLocation();
@@ -20,29 +22,12 @@ const PaymentPage: React.FC = () => {
   const { movieId, theatreId, time, seats, totalPrice, posterUrl } = location.state || {};
 
   useEffect(() => {
-    if (!movieId || !theatreId) {
-      setLoading(false);
-      return;
-    }
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const [moviesResponse, theatresResponse] = await Promise.all([
-          fetch('./data/movies.json'),
-          fetch('./data/theatres.json')
-        ]);
-        const moviesData: Movie[] = await moviesResponse.json();
-        const theatresData: Theatre[] = await theatresResponse.json();
-        
+    setLoading(true);
+    if (movieId && theatreId) {
         setMovie(moviesData.find(m => m.id === parseInt(movieId)) || null);
         setTheatre(theatresData.find(t => t.id === parseInt(theatreId)) || null);
-      } catch (error) {
-        console.error("Failed to fetch data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
+    }
+    setLoading(false);
   }, [movieId, theatreId]);
 
   if (!movieId || !seats || seats.length === 0) {
